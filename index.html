@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Build Cycle — Upskilling Labs</title>
+<meta name="description" content="Interactive 13-week process flow for the Upskilling Labs Build Cycle — phases, inputs, outputs, and step-by-step milestones.">
+<meta property="og:title" content="The Build Cycle — Upskilling Labs">
+<meta property="og:description" content="Interactive 13-week process flow — phases, inputs, outputs, and step-by-step milestones.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231D9E75'/><text x='16' y='22' text-anchor='middle' font-size='18' font-family='sans-serif' fill='white'>↗</text></svg>">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --color-background-primary: #ffffff;
+    --color-background-secondary: #f5f4f0;
+    --color-text-primary: #1a1a18;
+    --color-text-secondary: #5f5e5a;
+    --color-text-tertiary: #888780;
+    --color-border-tertiary: rgba(0,0,0,0.12);
+    --color-border-secondary: rgba(0,0,0,0.2);
+    --color-border-primary: rgba(0,0,0,0.3);
+    --border-radius-md: 8px;
+    --border-radius-lg: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-background-primary: #1e1e1c;
+      --color-background-secondary: #2a2a28;
+      --color-text-primary: #e8e6de;
+      --color-text-secondary: #a8a69e;
+      --color-text-tertiary: #686660;
+      --color-border-tertiary: rgba(255,255,255,0.1);
+      --color-border-secondary: rgba(255,255,255,0.18);
+      --color-border-primary: rgba(255,255,255,0.28);
+    }
+    .badge-teal { background: #085041 !important; color: #9FE1CB !important; }
+    .badge-purple { background: #26215C !important; color: #CECBF6 !important; }
+    .badge-amber { background: #412402 !important; color: #FAC775 !important; }
+    .badge-red { background: #501313 !important; color: #F7C1C1 !important; }
+    .ph-1 { background: #04342C !important; border-color: #1D9E75 !important; color: #9FE1CB !important; }
+    .ph-2 { background: #26215C !important; border-color: #7F77DD !important; color: #CECBF6 !important; }
+    .ph-3 { background: #412402 !important; border-color: #EF9F27 !important; color: #FAC775 !important; }
+    .dot-white { background: #2a2a28 !important; color: var(--color-text-primary) !important; border-color: var(--color-border-primary) !important; }
+  }
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-background-secondary);
+    color: var(--color-text-primary);
+    min-height: 100vh;
+    padding: 32px 16px;
+  }
+  .container { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 22px; font-weight: 500; margin-bottom: 4px; }
+  .subtitle { font-size: 14px; color: var(--color-text-secondary); margin-bottom: 28px; }
+  .card-wrap {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 20px;
+  }
+  .phase-header { display: flex; gap: 8px; margin-bottom: 20px; }
+  .phase-pill { flex: 1; padding: 8px 12px; border-radius: var(--border-radius-md); border: 0.5px solid; font-size: 12px; font-weight: 500; text-align: center; }
+  .ph-1 { background: var(--color-background-primary); border-color: #5DCAA5; color: #0F6E56; }
+  .ph-2 { background: var(--color-background-primary); border-color: #7F77DD; color: #3C3489; }
+  .ph-3 { background: var(--color-background-primary); border-color: #EF9F27; color: #633806; }
+  .ph-sub { font-size: 10px; font-weight: 400; opacity: 0.75; display: block; margin-top: 2px; }
+  .timeline { position: relative; padding-bottom: 16px; }
+  .tl-line { position: absolute; top: 22px; left: 0; right: 0; height: 2px; background: var(--color-border-secondary); }
+  .weeks { display: flex; gap: 0; position: relative; }
+  .week { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0; cursor: pointer; }
+  .week-dot { width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 500; z-index: 1; border: 1.5px solid transparent; transition: transform .15s; }
+  .week:hover .week-dot { transform: scale(1.2); }
+  .dot-teal { background: #1D9E75; color: #fff; border-color: #0F6E56; }
+  .dot-purple { background: #7F77DD; color: #fff; border-color: #534AB7; }
+  .dot-amber { background: #EF9F27; color: #fff; border-color: #BA7517; }
+  .dot-white { background: var(--color-background-primary); color: var(--color-text-primary); border-color: var(--color-border-primary); }
+  .dot-red { background: #E24B4A; color: #fff; border-color: #A32D2D; }
+  .week-label { font-size: 9px; color: var(--color-text-secondary); text-align: center; margin-top: 4px; line-height: 1.3; max-width: 52px; }
+  .week-label strong { display: block; color: var(--color-text-primary); font-weight: 500; font-size: 9.5px; }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: var(--border-radius-md); font-size: 9.5px; font-weight: 500; }
+  .badge-teal { background: #E1F5EE; color: #0F6E56; }
+  .badge-purple { background: #EEEDFE; color: #3C3489; }
+  .badge-amber { background: #FAEEDA; color: #633806; }
+  .badge-red { background: #FCEBEB; color: #791F1F; }
+  .io-row { display: grid; grid-template-columns: 1fr 24px 1fr; gap: 8px; margin-top: 20px; align-items: start; }
+  .io-box { border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 10px 12px; background: var(--color-background-secondary); }
+  .io-title { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .06em; }
+  .io-item { font-size: 12px; color: var(--color-text-primary); padding: 3px 0; border-bottom: 0.5px solid var(--color-border-tertiary); line-height: 1.4; }
+  .io-item:last-child { border-bottom: none; }
+  .arrow-mid { display: flex; align-items: center; justify-content: center; padding-top: 28px; color: var(--color-text-tertiary); font-size: 18px; }
+  .detail-panel { margin-top: 16px; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-lg); padding: 14px 16px; background: var(--color-background-primary); min-height: 80px; }
+  .detail-week { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); margin-bottom: 6px; }
+  .detail-title { font-size: 15px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 8px; }
+  .detail-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+  .detail-io { display: flex; gap: 10px; }
+  .detail-col { flex: 1; font-size: 12px; color: var(--color-text-secondary); line-height: 1.6; }
+  .detail-col strong { display: block; font-size: 11px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 3px; }
+  .dot-bullet { width: 5px; height: 5px; border-radius: 50%; display: inline-block; margin-right: 4px; vertical-align: middle; }
+  @media (max-width: 600px) {
+    .io-row { grid-template-columns: 1fr; }
+    .arrow-mid { padding: 4px 0; transform: rotate(90deg); }
+    .detail-io { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>The Build Cycle</h1>
+  <p class="subtitle">Upskilling Labs — 13-week active sprint process flow</p>
+  <div class="card-wrap">
+    <div class="phase-header">
+      <div class="phase-pill ph-1">Month 1<span class="ph-sub">Problem Discovery & Definition</span></div>
+      <div class="phase-pill ph-2">Month 2<span class="ph-sub">Exploration & Experimentation</span></div>
+      <div class="phase-pill ph-3">Month 3<span class="ph-sub">Prototype Building & Iterating</span></div>
+    </div>
+    <div class="timeline">
+      <div class="tl-line"></div>
+      <div class="weeks" id="weeks-row"></div>
+    </div>
+    <div class="detail-panel" id="detail-panel">
+      <div style="color:var(--color-text-tertiary);font-size:13px">Click any week to see inputs, outputs, and focus areas.</div>
+    </div>
+    <div class="io-row">
+      <div class="io-box">
+        <div class="io-title">Cycle inputs</div>
+        <div class="io-item">Upskiller proposals (any verified member)</div>
+        <div class="io-item">Community problem votes</div>
+        <div class="io-item">Pod registration (≥5 members to activate)</div>
+        <div class="io-item">Weekly Pulse submissions</div>
+        <div class="io-item">Mentor availability flags</div>
+        <div class="io-item">Project pitches (3–7 member teams)</div>
+      </div>
+      <div class="arrow-mid">→</div>
+      <div class="io-box">
+        <div class="io-title">Cycle outputs</div>
+        <div class="io-item">Activated Research Pods</div>
+        <div class="io-item">Project Team prototypes</div>
+        <div class="io-item">Longitudinal Pulse dataset (append-only)</div>
+        <div class="io-item">Logged mentor interactions</div>
+        <div class="io-item">Archived Pod + Project records</div>
+        <div class="io-item">Showcase presentations (week 13)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const weeks = [
+  {n:1,label:"Kickoff\n+ Summit",dot:"dot-teal",phase:1,
+    inputs:["Local Lab Facilitator (opens submission window)","Upskiller problem statements","Open Labs registration form responses","Community problem statement votes","Pod registration form responses"],
+    outputs:["Shortlisted problems (≥5 votes)","Activated Research Pods (≥5 registrations)","Registered Upskiller roster","Pod announcements (+14 days)"],
+    focus:"A 28-day sequence spanning pre- and post-Kickoff. The Facilitator opens submissions 2 weeks before the event; pods are announced 2 weeks after.",
+    tags:["milestone","summit","formation"],
+    steps:[
+      {timing:"-14 days",actor:"Facilitator",action:"Opens the problem statement submission window 2 weeks before Kickoff.",form:null,formLabel:null,notes:null},
+      {timing:"-14 to 0",actor:"Upskiller",action:"Submits a problem statement via the Problem Statement Submission Form.",form:"https://docs.google.com/forms/d/e/1FAIpQLSciYHAKmJrlpg9i-U6CNbgmIjINpcXaZw1FBAY7haR9_V-Jgg/viewform?usp=header",formLabel:"Problem Statement Submission Form",notes:null},
+      {timing:"Pre-Kickoff",actor:"Facilitator",action:"Sends every Upskiller who submitted a problem statement the Open Labs Registration Form.",form:null,formLabel:null,notes:null},
+      {timing:"Pre-Kickoff",actor:"Upskiller",action:"Completes the Open Labs Registration Form.",form:"https://docs.google.com/forms/d/e/1FAIpQLSdDF2hh63mY6cXYdmKdtjxWtauppYOFI5oLREKaUB5vr_z3_g/viewform?usp=header",formLabel:"Open Labs Registration Form",notes:null},
+      {timing:"+7 days",actor:"Upskiller",action:"Problem statement voting opens. Eligible Upskillers vote on up to 3 problem statements.",form:"https://docs.google.com/forms/d/e/1FAIpQLSdjObg0FQgDS92Ax9XfC5Jf_XS4giB3SVLG9Cm6UmZb4m9dNA/viewform?usp=header",formLabel:"Problem / Pod Prioritization Form",notes:"Must have submitted a problem statement AND registered to be eligible to vote. Problems need a minimum of 5 votes to become a Pod."},
+      {timing:"+10 days",actor:"Facilitator",action:"Problems with ≥5 votes are announced. Upskillers may register for up to 3 Pods.",form:"https://docs.google.com/forms/d/e/1FAIpQLScN54B4kcbKYkXZ4BEGR2KH6c9ZQdPZJykevTtt-v-DlBhAag/viewform?usp=header",formLabel:"Pod Registration Form",notes:"Upskillers may recruit new members. Only Upskillers registered via the Open Labs Registration Form may register for a Pod. Pods need a minimum of 5 registrations to activate."},
+      {timing:"+14 days",actor:"Facilitator",action:"Pods are announced.",form:null,formLabel:null,notes:null},
+    ]
+  },
+  {n:2,label:"Problem\nProposals",dot:"dot-red",phase:1,inputs:["Upskiller-proposed problems","Weekly Pulse submissions"],outputs:["Problem proposal list","Pulse compliance records"],focus:"Any Upskiller can submit a problem they're seeing in their work or field. Community visibility begins.",tags:["proposals","pulse"]},
+  {n:3,label:"Problem\nVoting",dot:"dot-red",phase:1,inputs:["Problem proposal pool","Community votes"],outputs:["Ranked problem shortlist","Voting data"],focus:"Community votes surface the problems worth solving. High-vote proposals become Pod candidates.",tags:["voting","community"]},
+  {n:4,label:"Pod\nCreation",dot:"dot-red",phase:1,inputs:["Voted problem shortlist","Upskiller opt-ins"],outputs:["Research Pods (≥5 members)","14-day recruitment window for under-5 Pods"],focus:"Pods form around top problems. A Pod requires at least 5 members to activate. Under-5 Pods enter a 14-day recruitment window before archiving.",tags:["pods","formation"]},
+  {n:5,label:"Meet The\nPods",dot:"dot-white",phase:2,inputs:["Activated Pods","Weekly Pulse"],outputs:["Pod discovery visibility","Member pod assignments (max 3)"],focus:"Community-wide event. Upskillers learn what each Pod is investigating and join up to 3 Pods.",tags:["milestone","event"]},
+  {n:6,label:"Experiments",dot:"dot-purple",phase:2,inputs:["Pod research questions","Mentor availability"],outputs:["Exploratory findings","Logged mentor interactions"],focus:"Pods run experiments and research. Mentors can be found and logged here — both sides rate the session.",tags:["research","mentorship"]},
+  {n:7,label:"Project\nPitches",dot:"dot-purple",phase:2,inputs:["Pod findings","Member project ideas"],outputs:["Project pitch submissions","Project team formations (3–7 members)"],focus:"Pods ready to build present project pitches. Teams of 3–7 form around proposed solutions.",tags:["pitches","projects"]},
+  {n:8,label:"Project\nVoting",dot:"dot-purple",phase:2,inputs:["Project pitches","Community votes"],outputs:["Approved Project Teams","Ranked project list"],focus:"Community votes on which projects to fund with attention and support. Top projects activate.",tags:["voting","projects"]},
+  {n:9,label:"Meet The\nProjects",dot:"dot-white",phase:2,inputs:["Activated Project Teams","Weekly Pulse"],outputs:["Project visibility","Pod-to-project alignment"],focus:"Community milestone. Showcases approved Project Teams and their build plans.",tags:["milestone","event"]},
+  {n:10,label:"Mentor\nIntensive",dot:"dot-amber",phase:3,inputs:["Project Teams","Mentor availability pool","Upskiller questions"],outputs:["Logged mentor sessions","Rated interactions","Session notes"],focus:"Structured mentorship sprint. Mentor interactions are logged as first-class events in OLOS — both parties rate the session.",tags:["mentorship","milestone"]},
+  {n:11,label:"Mentor\nIntensive",dot:"dot-amber",phase:3,inputs:["Ongoing project builds","Mentor sessions"],outputs:["Iterated prototypes","Additional logged interactions"],focus:"Second week of mentor intensity. Projects iterate based on mentor feedback. Pulse compliance remains active.",tags:["mentorship","iteration"]},
+  {n:12,label:"Rehearsal",dot:"dot-amber",phase:3,inputs:["Prototype drafts","Showcase format"],outputs:["Rehearsed presentations","Final prototype versions"],focus:"Teams rehearse their Showcase presentations. Final polish before the closing Summit.",tags:["rehearsal","prep"]},
+  {n:13,label:"Showcase\n+ Summit",dot:"dot-teal",phase:3,inputs:["Final prototypes","All Pulse records","Mentor interaction logs"],outputs:["Archived Pod & Project records","Post-cycle recommitment window opens","Longitudinal dataset snapshot"],focus:"Closing Summit. Projects present publicly. All records archived — append-only, schema-versioned. Post-Cycle recommitment window opens for month 7–9.",tags:["milestone","summit","archive"]},
+];
+
+const tagColors = {milestone:"badge-teal",summit:"badge-teal",proposals:"badge-purple",pulse:"badge-purple",voting:"badge-purple",community:"badge-purple",pods:"badge-amber",formation:"badge-amber",research:"badge-amber",mentorship:"badge-amber",projects:"badge-amber",pitches:"badge-amber",iteration:"badge-amber",event:"badge-teal",archive:"badge-red",prep:"badge-amber",rehearsal:"badge-amber"};
+
+const row = document.getElementById('weeks-row');
+
+weeks.forEach((w,i) => {
+  const el = document.createElement('div');
+  el.className = 'week';
+  el.innerHTML = `<div class="week-dot ${w.dot}">${w.n}</div><div class="week-label">${w.label.split('\n').map((l,j) => j===0 ? `<strong>${l}</strong>` : l).join('<br>')}</div>`;
+  el.onclick = () => {
+    row.querySelectorAll('.week-dot').forEach((d,j) => { d.style.outline = j===i ? '2px solid var(--color-border-primary)' : 'none'; });
+    renderDetail(w);
+  };
+  row.appendChild(el);
+});
+
+function renderDetail(w) {
+  const phaseName = ["","Problem Discovery & Definition","Exploration & Experimentation","Prototype Building & Iterating"][w.phase];
+  const phaseColor = ["","#1D9E75","#7F77DD","#EF9F27"][w.phase];
+  const actorColor = {Facilitator:"#7F77DD",Upskiller:"#1D9E75",System:"#EF9F27"};
+  const stepsHtml = w.steps ? `
+    <div style="font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 8px">Process steps</div>
+    <div style="position:relative;padding-left:12px;border-left:2px solid var(--color-border-tertiary)">
+      ${w.steps.map((s,i) => `
+        <div style="position:relative;margin-bottom:14px;padding-left:14px">
+          <span style="position:absolute;left:-19px;top:3px;width:8px;height:8px;border-radius:50%;background:${actorColor[s.actor]||'#888'};border:1.5px solid var(--color-background-primary)"></span>
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;flex-wrap:wrap">
+            <span style="font-size:10px;font-weight:500;padding:1px 6px;border-radius:4px;background:var(--color-background-secondary);color:var(--color-text-secondary)">${s.timing}</span>
+            <span style="font-size:10px;font-weight:500;color:${actorColor[s.actor]||'#888'}">${s.actor}</span>
+          </div>
+          <div style="font-size:12.5px;color:var(--color-text-primary);line-height:1.5;margin-bottom:${s.form||s.notes?'5px':'0'}">${s.action}</div>
+          ${s.form ? `<a href="${s.form}" target="_blank" style="font-size:11.5px;color:#7F77DD;text-decoration:none;display:inline-flex;align-items:center;gap:3px">↗ ${s.formLabel}</a>` : ''}
+          ${s.notes ? `<div style="font-size:11px;color:var(--color-text-secondary);background:var(--color-background-secondary);border-radius:6px;padding:6px 8px;margin-top:5px;line-height:1.5">${s.notes}</div>` : ''}
+        </div>`).join('')}
+    </div>
+    <div style="height:8px"></div>` : '';
+
+  document.getElementById('detail-panel').innerHTML = `
+    <div class="detail-week">Week ${w.n} · <span style="color:${phaseColor}">${phaseName}</span></div>
+    <div class="detail-title">${w.label.replace('\n',' ')}</div>
+    <div class="detail-tags">${w.tags.map(t => `<span class="badge ${tagColors[t]||'badge-purple'}">${t}</span>`).join('')}</div>
+    <div style="font-size:12.5px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:10px">${w.focus}</div>
+    ${stepsHtml}
+    <div class="detail-io">
+      <div class="detail-col"><strong>Inputs</strong>${w.inputs.map(x => `<div><span class="dot-bullet" style="background:#1D9E75"></span>${x}</div>`).join('')}</div>
+      <div class="detail-col"><strong>Outputs</strong>${w.outputs.map(x => `<div><span class="dot-bullet" style="background:#E24B4A"></span>${x}</div>`).join('')}</div>
+    </div>`;
+}
+</script>
+</body>
+</html>

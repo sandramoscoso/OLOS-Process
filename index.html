@@ -156,10 +156,15 @@ const weeks = [
     steps:[
       {timing:"-14 days",actor:"Facilitator",action:"Opens the problem statement submission window 2 weeks before Kickoff.",form:null,formLabel:null,notes:null},
       {timing:"-14 to 0",actor:"Upskiller",action:"Submits a problem statement via the Problem Statement Submission Form.",form:"https://docs.google.com/forms/d/e/1FAIpQLSciYHAKmJrlpg9i-U6CNbgmIjINpcXaZw1FBAY7haR9_V-Jgg/viewform?usp=header",formLabel:"Problem Statement Submission Form",notes:null},
-      {timing:"Pre-Kickoff",actor:"Facilitator",action:"Sends every Upskiller who submitted a problem statement the Open Labs Registration Form.",form:null,formLabel:null,notes:null},
-      {timing:"Pre-Kickoff",actor:"Upskiller",action:"Completes the Open Labs Registration Form.",form:"https://docs.google.com/forms/d/e/1FAIpQLSdDF2hh63mY6cXYdmKdtjxWtauppYOFI5oLREKaUB5vr_z3_g/viewform?usp=header",formLabel:"Open Labs Registration Form",notes:null},
+      {timing:"-14 to +7",actor:"Facilitator",action:"Sends every Upskiller who submitted a problem statement the Open Labs Registration Form.",form:null,formLabel:null,notes:null},
+      {timing:"Ongoing",actor:"Upskiller",action:"Completes the Open Labs Registration Form.",form:"https://docs.google.com/forms/d/e/1FAIpQLSdDF2hh63mY6cXYdmKdtjxWtauppYOFI5oLREKaUB5vr_z3_g/viewform?usp=header",formLabel:"Open Labs Registration Form",notes:null},
+      {timing:"+7 days",actor:"Facilitator",action:"Closes the Problem Statement Submission Form.",form:null,formLabel:null,notes:null},
+      {timing:"+7 days",actor:"Facilitator",action:"Opens the Problem Statement Voting Form.",form:"https://docs.google.com/forms/d/e/1FAIpQLSdjObg0FQgDS92Ax9XfC5Jf_XS4giB3SVLG9Cm6UmZb4m9dNA/viewform?usp=header",formLabel:"Problem Statement Voting Form",notes:null},
       {timing:"+7 days",actor:"Upskiller",action:"Problem statement voting opens. Eligible Upskillers vote on up to 3 problem statements.",form:"https://docs.google.com/forms/d/e/1FAIpQLSdjObg0FQgDS92Ax9XfC5Jf_XS4giB3SVLG9Cm6UmZb4m9dNA/viewform?usp=header",formLabel:"Problem / Pod Prioritization Form",notes:"Must have submitted a problem statement AND registered to be eligible to vote. Problems need a minimum of 5 votes to become a Pod."},
+      {timing:"+10 days",actor:"Facilitator",action:"Closes the Problem Statement Voting Form.",form:null,formLabel:null,notes:null},
+      {timing:"+10 days",actor:"Facilitator",action:"Opens the Pod Registration Form.",form:"https://docs.google.com/forms/d/e/1FAIpQLScN54B4kcbKYkXZ4BEGR2KH6c9ZQdPZJykevTtt-v-DlBhAag/viewform?usp=header",formLabel:"Pod Registration Form",notes:null},
       {timing:"+10 days",actor:"Facilitator",action:"Problems with ≥5 votes are announced. Upskillers may register for up to 3 Pods.",form:"https://docs.google.com/forms/d/e/1FAIpQLScN54B4kcbKYkXZ4BEGR2KH6c9ZQdPZJykevTtt-v-DlBhAag/viewform?usp=header",formLabel:"Pod Registration Form",notes:"Upskillers may recruit new members. Only Upskillers registered via the Open Labs Registration Form may register for a Pod. Pods need a minimum of 5 registrations to activate."},
+      {timing:"+10 to +14 days",actor:"Upskiller",action:"Eligible Upskillers may register for up to 3 Pods.",form:"https://docs.google.com/forms/d/e/1FAIpQLScN54B4kcbKYkXZ4BEGR2KH6c9ZQdPZJykevTtt-v-DlBhAag/viewform?usp=header",formLabel:"Pod Registration Form",notes:null},
       {timing:"+14 days",actor:"Facilitator",action:"Pods are announced.",form:null,formLabel:null,notes:null},
     ]
   },
